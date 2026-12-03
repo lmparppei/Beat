@@ -70,6 +70,7 @@
 		B63AB3C42A57153B00B28BC0 /* BeatTemplateCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = B63AB3C32A57153B00B28BC0 /* BeatTemplateCell.swift */; };
 		B63AB3C62A58376B00B28BC0 /* BeatTemplateDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = B63AB3C52A58376B00B28BC0 /* BeatTemplateDataSource.swift */; };
 		B63AB3C92A586F8000B28BC0 /* BeatDocumentViewController Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = B63AB3C82A586F8000B28BC0 /* BeatDocumentViewController Extensions.swift */; };
+		B641D37630BDAE94009893DF /* 0.5.11.html in Resources */ = {isa = PBXBuildFile; fileRef = B641D37530BDAE94009893DF /* 0.5.11.html */; };
 		B64AD6272B2F900600EBD63A /* QuickLookThumbnailing.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B64AD5F42B2F698D00EBD63A /* QuickLookThumbnailing.framework */; };
 		B64AD62A2B2F900600EBD63A /* ThumbnailProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = B64AD6292B2F900600EBD63A /* ThumbnailProvider.swift */; };
 		B64AD62E2B2F900600EBD63A /* BeatThumbnailProvider.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B64AD6262B2F900600EBD63A /* BeatThumbnailProvider.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -321,6 +322,7 @@
 		B63AB3C32A57153B00B28BC0 /* BeatTemplateCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BeatTemplateCell.swift; sourceTree = "<group>"; };
 		B63AB3C52A58376B00B28BC0 /* BeatTemplateDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BeatTemplateDataSource.swift; sourceTree = "<group>"; };
 		B63AB3C82A586F8000B28BC0 /* BeatDocumentViewController Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BeatDocumentViewController Extensions.swift"; sourceTree = "<group>"; };
+		B641D37530BDAE94009893DF /* 0.5.11.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = 0.5.11.html; sourceTree = "<group>"; };
 		B64AD5F42B2F698D00EBD63A /* QuickLookThumbnailing.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuickLookThumbnailing.framework; path = System/Library/Frameworks/QuickLookThumbnailing.framework; sourceTree = SDKROOT; };
 		B64AD5F62B2F698D00EBD63A /* Quartz.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Quartz.framework; path = Library/Frameworks/Quartz.framework; sourceTree = DEVELOPER_DIR; };
 		B64AD6042B2F69AB00EBD63A /* BeatCore.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = BeatCore.framework; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -730,6 +732,7 @@
 				B6F43419307A32980050895B /* 0.5.8.html */,
 				B6F31A8A308A673700F4EC4A /* 0.5.9.html */,
 				B6705FDA30921787008457C8 /* 0.5.10.html */,
+				B641D37530BDAE94009893DF /* 0.5.11.html */,
 			);
 			path = "Patch Notes";
 			sourceTree = "<group>";
@@ -1187,6 +1190,7 @@
 				B608C56930653D5200CCFB74 /* 0.5.1.html in Resources */,
 				B608C56B3067462C00CCFB74 /* 0.5.2.html in Resources */,
 				B64FA4A92DA55E590098F448 /* ThemeEditor.storyboard in Resources */,
+				B641D37630BDAE94009893DF /* 0.5.11.html in Resources */,
 				B625683D306AF69000654879 /* 0.5.5.html in Resources */,
 				B61653702F1A3A98000C6F2C /* 0.4.0.html in Resources */,
 				B61914CF2C0497E80079C828 /* BeatStatisticsUI.html in Resources */,
@@ -1602,7 +1606,7 @@
 				CODE_SIGN_ENTITLEMENTS = "Beat iOS/Beat iOS.entitlements";
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 136;
+				CURRENT_PROJECT_VERSION = 137;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
@@ -1629,7 +1633,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.5.10;
+				MARKETING_VERSION = 0.5.11;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = "fi.KAPITAN.Beat-iOS";
@@ -1664,7 +1668,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 136;
+				CURRENT_PROJECT_VERSION = 137;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
@@ -1686,7 +1690,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.5.10;
+				MARKETING_VERSION = 0.5.11;
 				MTL_FAST_MATH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = "fi.KAPITAN.Beat-iOS";
 				PRODUCT_NAME = Beat;

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="24412" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES" customObjectInstantitationMethod="direct">
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="24506" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES" customObjectInstantitationMethod="direct">
     <dependencies>
         <deployment identifier="macosx"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="24412"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="24506"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
@@ -81,7 +81,7 @@
                                     </menu>
                                 </popUpButtonCell>
                             </popUpButton>
-                            <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" id="Kxa-J0-kKM">
+                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" id="Kxa-J0-kKM">
                                 <rect key="frame" x="18" y="498" width="373" height="29"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMinY="YES"/>
                                 <textFieldCell key="cell" lineBreakMode="clipping" title="Document Settings" id="Iem-uh-cih">
@@ -93,7 +93,7 @@
                                     <userDefinedRuntimeAttribute type="string" keyPath="xibLocKey" value="documentSettings.title"/>
                                 </userDefinedRuntimeAttributes>
                             </textField>
-                            <textField focusRingType="none" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="gUa-v0-niL">
+                            <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="gUa-v0-niL">
                                 <rect key="frame" x="18" y="386" width="184" height="16"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                 <textFieldCell key="cell" selectable="YES" alignment="right" title="First Scene Number" id="ltw-gr-EQ8">
@@ -105,7 +105,7 @@
                                     <userDefinedRuntimeAttribute type="string" keyPath="xibLocKey" value="documentSettings.firstSceneNumber"/>
                                 </userDefinedRuntimeAttributes>
                             </textField>
-                            <textField focusRingType="none" verticalHuggingPriority="750" id="mmJ-gf-WYE">
+                            <textField verticalHuggingPriority="750" id="mmJ-gf-WYE">
                                 <rect key="frame" x="221" y="383" width="109" height="21"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                 <textFieldCell key="cell" controlSize="large" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" refusesFirstResponder="YES" sendsActionOnEndEditing="YES" state="on" borderStyle="bezel" alignment="left" title="1" drawsBackground="YES" id="JHI-d9-NBT">
@@ -117,7 +117,7 @@
                                     <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
                                 </textFieldCell>
                             </textField>
-                            <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" id="nRf-KM-xgx">
+                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" id="nRf-KM-xgx">
                                 <rect key="frame" x="18" y="342" width="184" height="16"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                 <textFieldCell key="cell" lineBreakMode="clipping" alignment="right" title="First Page Number" id="Jr4-XB-jGz">
@@ -129,7 +129,7 @@
                                     <userDefinedRuntimeAttribute type="string" keyPath="xibLocKey" value="documentSettings.firstPageNumber"/>
                                 </userDefinedRuntimeAttributes>
                             </textField>
-                            <textField focusRingType="none" verticalHuggingPriority="750" id="sOC-On-My6">
+                            <textField verticalHuggingPriority="750" id="sOC-On-My6">
                                 <rect key="frame" x="221" y="339" width="109" height="21"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                 <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" refusesFirstResponder="YES" sendsActionOnEndEditing="YES" state="on" borderStyle="bezel" alignment="left" title="1" drawsBackground="YES" id="ZWh-AZ-Who">
@@ -141,7 +141,7 @@
                                     <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
                                 </textFieldCell>
                             </textField>
-                            <textField focusRingType="none" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="4cY-yw-oHt">
+                            <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="4cY-yw-oHt">
                                 <rect key="frame" x="18" y="430" width="184" height="16"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                 <textFieldCell key="cell" selectable="YES" alignment="right" title="Page Size" id="LBg-zG-jiw">
@@ -186,7 +186,7 @@ Gw
                                     <action selector="cancel:" target="-2" id="nKB-tJ-40O"/>
                                 </connections>
                             </button>
-                            <textField focusRingType="none" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" id="miv-Bh-2Ax">
+                            <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" id="miv-Bh-2Ax">
                                 <rect key="frame" x="18" y="191" width="184" height="16"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMaxX="YES" flexibleMinY="YES"/>
                                 <textFieldCell key="cell" alignment="right" title="Print Invisible Elements" id="2fN-iY-Ugr">
@@ -249,7 +249,7 @@ Gw
                                     <userDefinedRuntimeAttribute type="boolean" keyPath="resetPreview" value="YES"/>
                                 </userDefinedRuntimeAttributes>
                             </button>
-                            <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" id="NBI-MZ-U1h">
+                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" id="NBI-MZ-U1h">
                                 <rect key="frame" x="18" y="266" width="184" height="60"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                 <textFieldCell key="cell" alignment="right" title="Page Numbering Starts At..." id="RyF-DM-3fG">
@@ -309,7 +309,7 @@ Gw
                                     <action selector="togglePaginationMode:" target="-2" id="x5C-x7-b6g"/>
                                 </connections>
                             </button>
-                            <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="KP1-3O-BJt">
+                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="KP1-3O-BJt">
                                 <rect key="frame" x="240" y="225" width="217" height="36"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                 <textFieldCell key="cell" controlSize="mini" title="Note: With this setting all pages will remain non-numbered until the first page break (===)" id="gWO-cN-3oe">
@@ -367,7 +367,7 @@ DQ
                                             </segments>
                                         </segmentedCell>
                                     </segmentedControl>
-                                    <textField focusRingType="none" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" id="9cF-wy-p3p">
+                                    <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" id="9cF-wy-p3p">
                                         <rect key="frame" x="-2" y="33" width="185" height="16"/>
                                         <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMaxX="YES" flexibleMinY="YES"/>
                                         <textFieldCell key="cell" alignment="right" title="Line Height" id="Oh4-jM-E7A">
@@ -379,7 +379,7 @@ DQ
                                             <userDefinedRuntimeAttribute type="string" keyPath="xibLocKey" value="documentSettings.novelLineHeightMultiplier"/>
                                         </userDefinedRuntimeAttributes>
                                     </textField>
-                                    <textField focusRingType="none" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" id="IpG-WW-dmS">
+                                    <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" id="IpG-WW-dmS">
                                         <rect key="frame" x="-2" y="3" width="185" height="16"/>
                                         <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMaxX="YES" flexibleMinY="YES"/>
                                         <textFieldCell key="cell" alignment="right" title="Text Alignment" id="rmb-ee-yOD">
@@ -393,7 +393,7 @@ DQ
                                     </textField>
                                 </subviews>
                             </customView>
-                            <textField focusRingType="none" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="hP3-VV-9Up">
+                            <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="hP3-VV-9Up">
                                 <rect key="frame" x="18" y="461" width="184" height="16"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                 <textFieldCell key="cell" selectable="YES" alignment="right" title="Style" id="17O-iv-lRq">

@@ -8,8 +8,8 @@
 
 import Foundation
 
-fileprivate var autosaveCopies = 30
-fileprivate var backupCopies = 30
+fileprivate var autosaveCopies = 40
+fileprivate var backupCopies = 40
 
 @objc
 public class BeatBackupFile:NSObject {

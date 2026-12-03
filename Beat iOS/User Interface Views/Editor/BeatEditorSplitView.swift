@@ -86,6 +86,11 @@ class BeatEditorSplitViewController:UISplitViewController, UISplitViewController
 	override func viewDidAppear(_ animated: Bool) {
 		super.viewDidAppear(animated)
 		hideAllNavigationBars()
+		
+		// This is a hack to make sure the editor menu is always present
+		if let editor = self.editorView?.editorDelegate as? BeatDocumentViewController {
+			editor.setupTitleMenus()
+		}
 	}
 		
 	@objc public func setup(editorDelegate:BeatEditorDelegate) {

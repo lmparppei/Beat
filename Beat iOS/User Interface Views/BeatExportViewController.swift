@@ -198,11 +198,10 @@ final class BeatExportSettingController:UITableViewController, BeatPDFController
 		settings.paperSize = BeatPaperSize(rawValue: self.paperSize?.selectedSegmentIndex ?? 0) ?? .A4
 		settings.printSceneNumbers = printSceneNumbers?.isOn ?? true
 		
-		var additionalTypes = IndexSet()
-		
-		if printSections?.isOn ?? false { additionalTypes.insert(Int(LineType.section.rawValue)) }
-		if printSynopsis?.isOn ?? false { additionalTypes.insert(Int(LineType.synopse.rawValue)) }
-		settings.additionalTypes = additionalTypes
+		var invisibleElements:[BeatExportSettingIncludedElementMask] = []
+				
+		if printSections?.isOn ?? false { invisibleElements.append(.includeSections) }
+		if printSynopsis?.isOn ?? false { invisibleElements.append(.includeSynopsis) }
 		
 		var revisions:IndexSet = IndexSet(integersIn: 0..<BeatRevisions.revisionGenerations().count)
 		

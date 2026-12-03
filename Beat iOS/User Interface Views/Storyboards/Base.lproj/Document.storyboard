@@ -736,6 +736,8 @@
                                                     <userDefinedRuntimeAttributes>
                                                         <userDefinedRuntimeAttribute type="string" keyPath="setting" value="Print Sections"/>
                                                         <userDefinedRuntimeAttribute type="boolean" keyPath="documentSetting" value="YES"/>
+                                                        <userDefinedRuntimeAttribute type="boolean" keyPath="resetPreview" value="YES"/>
+                                                        <userDefinedRuntimeAttribute type="boolean" keyPath="reloadOutline" value="YES"/>
                                                     </userDefinedRuntimeAttributes>
                                                     <connections>
                                                         <action selector="toggleSettingWithSender:" destination="p0B-o5-lkK" eventType="primaryActionTriggered" id="Ufv-ha-Ec1"/>
@@ -764,6 +766,7 @@
                                                     <userDefinedRuntimeAttributes>
                                                         <userDefinedRuntimeAttribute type="string" keyPath="setting" value="Print Synopsis"/>
                                                         <userDefinedRuntimeAttribute type="boolean" keyPath="documentSetting" value="YES"/>
+                                                        <userDefinedRuntimeAttribute type="boolean" keyPath="resetPreview" value="YES"/>
                                                     </userDefinedRuntimeAttributes>
                                                     <connections>
                                                         <action selector="toggleSettingWithSender:" destination="p0B-o5-lkK" eventType="primaryActionTriggered" id="Sw5-Ey-raa"/>
@@ -792,6 +795,7 @@
                                                     <userDefinedRuntimeAttributes>
                                                         <userDefinedRuntimeAttribute type="string" keyPath="setting" value="Print Notes"/>
                                                         <userDefinedRuntimeAttribute type="boolean" keyPath="documentSetting" value="YES"/>
+                                                        <userDefinedRuntimeAttribute type="boolean" keyPath="resetPreview" value="YES"/>
                                                     </userDefinedRuntimeAttributes>
                                                     <connections>
                                                         <action selector="toggleSettingWithSender:" destination="p0B-o5-lkK" eventType="primaryActionTriggered" id="0OH-TG-LKU"/>
