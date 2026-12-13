@@ -24,7 +24,7 @@
  page numbering to the editor, while optimizing the process by reusing old results.
  Page breaks don't have any use in static/export pagination.
  
- This is still a work in progress. Dread lightly.
+ This is still a work in progress. Tread lightly.
  
  */
 

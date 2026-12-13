@@ -8,7 +8,7 @@
 /*
  
  This is an embedded split view controller, and essentially some sort of a hack.
- Dread lightly. This separates the actual editor view from document view, which could
+ Tread lightly. This separates the actual editor view from document view, which could
  cause some memory issues, but ... hasn't yet.
  
  */

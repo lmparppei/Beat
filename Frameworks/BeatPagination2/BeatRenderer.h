@@ -28,7 +28,7 @@ NS_ASSUME_NONNULL_BEGIN
 @interface BeatRenderer : NSObject
 /// Export settings which carry styles, paper sizes etc.
 @property (nonatomic) BeatExportSettings* settings;
-/// Not sure why this is just `id` and not the actual class. Dread lightly.
+/// Not sure why this is just `id` and not the actual class. Tread lightly.
 @property (nonatomic, weak) id pagination;
 
 /// Initializes a renderer instance with given export settings. You probably need to update these quite often or reuse the renderer.

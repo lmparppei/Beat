@@ -74,7 +74,7 @@ NS_ASSUME_NONNULL_BEGIN
  This is a helper class for handling Fountain inline formatting rules and converting them to string attributes.
  Remember to set all of the values, because we don't know the `char` length.
  
- @warning Note that you CAN NOT use `unichar` values as open/close values. Dread lightly.
+ @warning Note that you CAN NOT use `unichar` values as open/close values. Tread lightly.
  */
 @interface InlineFormatting : NSObject
 

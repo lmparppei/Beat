@@ -4,7 +4,7 @@
  This is not actual CSS, just uses similar markup.
 
  Changing values without knowing what you are doing can very
- well cause a crash. Dread lightly.
+ well cause a crash. Tread lightly.
  
  "Class" names use .typeName identifieres, not .typeAsString names.
  

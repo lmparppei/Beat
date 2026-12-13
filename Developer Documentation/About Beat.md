@@ -2,7 +2,7 @@
 
 Hello, stranger.
 
-A lot of the code in this project was written with very limited skills in programming. You'll see unused methods, weird duct-tape solutions and unfinished stuff here and there. Dread lightly.
+A lot of the code in this project was written with very limited skills in programming. You'll see unused methods, weird duct-tape solutions and unfinished stuff here and there. Tread lightly.
 
 Originally, 99% of the code was put inside the massive Document class, and later, as I got a bit more experienced, I started modularizing the code. It's still a mess, but at least there is *some* structure to it now. I've tried explaining and commenting my most excentric practices, but I'm often baffled myself too.    
 

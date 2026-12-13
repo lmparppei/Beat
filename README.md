@@ -60,7 +60,7 @@ Beat provides a JavaScript API for creating user extensions. You can learn more 
 
 The person behind this project is not a real programmer but an artist and a filmmaker, and sometimes it really shows in the code, so coding assistance, bug reports, feature requests and feedback are highly appreciated! 
 
-For now, you can submit PRs directly to the main branch, but in the near future, I'll move to a development branch. LLM assistance is allowed, but please don't submit fully generated PRs. Parts of the code are very old, from the time I was still learning, and the structure can be a little convoluted. There are multiple self-reliant systems (like parsing, pagination and rendering), and changing one thing can lead to a lot of subtle issues throughout the app. Dread lightly. :-) 
+For now, you can submit PRs directly to the main branch, but in the near future, I'll move to a development branch. LLM assistance is allowed, but please don't submit fully generated PRs. Parts of the code are very old, from the time I was still learning, and the structure can be a little convoluted. There are multiple self-reliant systems (like parsing, pagination and rendering), and changing one thing can lead to a lot of subtle issues throughout the app. Tread lightly. :-) 
 
 
 ## Supporting Beat
