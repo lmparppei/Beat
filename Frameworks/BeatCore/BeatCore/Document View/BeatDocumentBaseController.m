@@ -640,7 +640,9 @@
 /// - note: you can only GET the text from this class. Setting the text has to be done in OS-specific implementations.
 - (NSString *)text
 {
-    return NSThread.isMainThread ? self.textView.text : self.attrTextCache.string;
+    @synchronized (self.attrTextCache) {
+        return NSThread.isMainThread ? self.textView.text : self.attrTextCache.string;
+    }
 }
 
 
@@ -731,14 +733,17 @@
     // Do we need to bake revisions here? Aren't they stored using attributed string nowadays? Let's not and we'll see if something breaks, he he.
     //[self bakeRevisions];
     @synchronized (self.parser) {
-        NSAttributedString *attrStr = self.getAttributedText;
-
         NSString* content = self.parser.screenplayForSaving;
         NSString* visibleText = self.text;
         NSString* parsedText = self.parser.text;
+
+        // Attributed text should NEVER EVER be nil, but… better safe than sorry.
+        NSAttributedString *attrStr = self.getAttributedText;
+        if (attrStr == nil) attrStr = [NSAttributedString.alloc initWithString:parsedText];
+
         
         // Make sure data is intact
-        if (visibleText.length != parsedText.length) {
+        if (![visibleText isEqualToString:parsedText]) {
             NSLog(@"🆘 Editor and parser are out of sync. We'll use the editor text.");
             content = visibleText;
         }
@@ -749,6 +754,12 @@
         // Store the text length. This is used for health checks.
         [self.documentSettings setInt:DocSettingTextLengthAtSave as:content.length];
         
+#if TARGET_OS_OSX
+        // Store currently running plugins (the ones which support restoration)
+        NSArray* runningPlugins = self.runningPluginsForSaving;
+        if (runningPlugins != nil) [self.documentSettings set:DocSettingActivePlugins as:runningPlugins];
+#endif
+
         // Save added/removed ranges
         // This saves the revised ranges into Document Settings
         NSDictionary *revisions = [BeatRevisions rangesForSaving:attrStr];
@@ -760,18 +771,9 @@
         // Save current revision color
         [self.documentSettings setInt:DocSettingRevisionLevel as:self.revisionLevel];
         
-#if TARGET_OS_OSX
-        // Store currently running plugins (the ones which support restoration)
-        // We won't do this on iOS.
-        NSArray* runningPlugins = self.runningPluginsForSaving;
-        if (runningPlugins != nil) [self.documentSettings set:DocSettingActivePlugins as:runningPlugins];
-#endif
-        
         // Save reviewed ranges
-        if (attrStr != nil) {
-            NSArray *reviews = [self.review rangesForSavingWithString:attrStr];
-            if (reviews != nil) [self.documentSettings set:DocSettingReviews as:reviews];
-        }
+        NSArray *reviews = [self.review rangesForSavingWithString:attrStr];
+        if (reviews != nil) [self.documentSettings set:DocSettingReviews as:reviews];
         
         // Save heading/section info
         NSArray* uuids = self.parser.outlineUUIDs;

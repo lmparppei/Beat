@@ -202,18 +202,23 @@
 /// Returns the RAW text when saving a screenplay, including additional markup (namely versions)
 - (NSString*)screenplayForSaving
 {
-    NSArray *lines = self.safeLines.copy;
+    NSArray *lines;
+    @synchronized (self) {
+        lines = self.safeLines.copy;
+    }
+    
+    Line* lastLine = lines.lastObject;
     NSMutableString *content = NSMutableString.string;
     
     Line *previousLine;
     for (Line* line in lines) {
         if (!line) continue;
         
-        NSString* string = line.string;
+        NSString* string = line.string.copy;
 
         if (line.versions.count > 0) {
             // Update current version
-            [line storeVersion];
+            @synchronized (self) { [line storeVersion]; }
 
             NSDictionary* versionDict = @{
                 @"current": @(line.currentVersion),
@@ -229,7 +234,7 @@
         [content appendString:string];
         
         // Add a line break until we reach the end
-        if (line != self.lines.lastObject) [content appendString:@"\n"];
+        if (line != lastLine) [content appendString:@"\n"];
         
         previousLine = line;
     }
