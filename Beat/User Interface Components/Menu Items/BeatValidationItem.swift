@@ -92,6 +92,7 @@ class BeatValidationItem: NSObject {
 /// A more sensible way to do the above
 @objc class BeatOnOffMenuItem:NSMenuItem {
 	@IBInspectable var editorSetting:Bool = false
+	@IBInspectable var textViewSetting:Bool = false
 	@IBInspectable var documentSetting:Bool = false
 	@IBInspectable var settingKey:String = ""
 	@IBInspectable var requiresRedraw = false
@@ -111,6 +112,8 @@ class BeatValidationItem: NSObject {
 			} else {
 				value = doc.value(forKey: settingKey) as? Bool ?? false
 			}
+		} else if self.textViewSetting {
+			value = document.getTextView().value(forKey: settingKey) as? Bool ?? false
 		} else if self.documentSetting {
 			value = document.documentSettings.getBool(settingKey)
 		} else {
