@@ -44,6 +44,8 @@
 	if (@available(macOS 10.14, *)) {
 		// Force the whole window into dark mode if possible.
 		// This redraws everything by default.
+		bool isDark = self.isDark;
+		NSLog(@"DARK: %@", isDark ? @"true" : @"false");
 		self.documentWindow.appearance = [NSAppearance appearanceNamed:(self.isDark) ? NSAppearanceNameDarkAqua : NSAppearanceNameAqua];
 		self.documentWindow.viewsNeedDisplay = true;
 	} else {

@@ -36,9 +36,10 @@
 	}
 }
 
-/// This is an old getter, nowadays you can just access `.darkMode` to get this value.
+/// Use this getter to ensure that there is no discrepancy between dark mode on OS level and currently set appearance
 - (bool)isDark
 {
+	[self checkDarkMode];
 	return self.darkMode;
 }
 
