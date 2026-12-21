@@ -1108,6 +1108,19 @@
     }
 }
 
+- (NSScriptObjectSpecifier *)objectSpecifier
+{
+    NSObject* doc = (NSObject*)self.delegate;
+    NSScriptObjectSpecifier *docSpec = doc.objectSpecifier;
+    NSScriptClassDescription *docDesc = (NSScriptClassDescription*)doc.classDescription;
+    if (!docSpec || !docDesc) return nil;
+    
+    return [[NSPropertySpecifier alloc]
+                initWithContainerClassDescription:docDesc
+                               containerSpecifier:docSpec
+                                              key:@"parser"];
+}
+
 
 @end
 /*

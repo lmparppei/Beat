@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE dictionary SYSTEM "file://localhost/System/Library/DTDs/sdef.dtd">
+<dictionary title="MyApp Terminology" xmlns:xi="http://www.w3.org/2003/XInclude">
+
+  <!-- Gives you quit, open, close, count, exists, etc. -->
+  <xi:include href="file:///System/Library/ScriptingDefinitions/CocoaStandard.sdef"
+			  xpointer="xpointer(/dictionary/suite)"/>
+
+  <suite name="Beat" code="Beat" description="Beat scripting">
+
+	<class name="document" code="docu" inherits="document" plural="documents">
+		<cocoa class="Document"/>
+		<property name="parser" code="BtPp" type="parser" access="r"
+				  description="The parsed contents of this document">
+		  <cocoa key="parser"/>
+		</property>
+		
+		<property name="current line" code="BtCl" type="line info" access="r">
+		  <cocoa key="currentLineInfo"/>
+		</property>
+		
+		<property name="current scene" code="BtCS" type="scene info" access="r">
+		  <cocoa key="currentSceneInfo"/>
+		</property>
+	</class>
+
+	<class name="parser" code="BtPr" plural="parsers" description="Holds the parsed data of a document">
+	  <cocoa class="ContinuousFountainParser"/>
+	  <element type="line">
+		<cocoa key="lines"/>
+	  </element>
+	</class>
+	
+	<record-type name="scene info" code="BtSI">
+	  <property name="heading" code="BtSt" type="text"><cocoa key="string"/></property>
+	  <property name="clean heading" code="BtSd" type="text"><cocoa key="stringForDisplay"/></property>
+	  <property name="scene number" code="BtSn" type="text"><cocoa key="sceneNumber"/></property>
+	  <property name="scene position" code="BtSp" type="integer"><cocoa key="position"/></property>
+	  <property name="scene length" code="BtSl" type="integer"><cocoa key="length"/></property>
+	</record-type>
+
+	<record-type name="line info" code="BtLI">
+	  <property name="line text" code="BtLt" type="text"><cocoa key="string"/></property>
+	  <property name="line type" code="BtLy" type="text"><cocoa key="typeAsString"/></property>
+	  <property name="line position" code="BtLp" type="integer"><cocoa key="position"/></property>
+	  <property name="line length" code="BtLl" type="integer"><cocoa key="length"/></property>
+	</record-type>
+
+	<class name="line" code="BtLn" plural="lines" description="A single line">
+	  <cocoa class="Line"/>
+	  <property name="line text" code="BtLt" type="text" access="r"><cocoa key="string"/></property>
+	  <property name="line type" code="BtLy" type="text" access="r"><cocoa key="typeAsString"/></property>
+	  <property name="line position" code="BtLp" type="integer" access="r"><cocoa key="position"/></property>
+	  <property name="line length" code="BtLl" type="integer" access="r"><cocoa key="length"/></property>
+	</class>
+
+	<class name="scene" code="BtSc" plural="scenes" description="A scene in the outline">
+	  <cocoa class="OutlineScene"/>
+	  <property name="heading" code="BtSt" type="text" access="r"><cocoa key="string"/></property>
+	  <property name="clean heading" code="BtSd" type="text" access="r"><cocoa key="stringForDisplay"/></property>
+	  <property name="scene number" code="BtSn" type="text" access="r"><cocoa key="sceneNumber"/></property>
+	  <property name="scene position" code="BtSp" type="integer" access="r"><cocoa key="position"/></property>
+	  <property name="scene length" code="BtSl" type="integer" access="r"><cocoa key="length"/></property>
+	</class>
+
+  </suite>
+</dictionary>

@@ -187,6 +187,9 @@ NS_ASSUME_NONNULL_END
 @property (nonatomic, weak) OutlineScene* _Nullable currentScene;
 - (OutlineScene* _Nullable)getCurrentSceneWithPosition:(NSInteger)position;
 
+- (NSDictionary* _Nullable)currentLineInfo;
+- (NSDictionary* _Nullable)currentSceneInfo;
+
 
 #pragma mark - Text view
 

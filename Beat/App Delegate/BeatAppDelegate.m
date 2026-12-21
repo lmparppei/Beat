@@ -135,6 +135,14 @@
 
 - (void)applicationDidFinishLaunching:(NSNotification *)aNotification
 {
+	NSScriptClassDescription *d =[NSScriptClassDescription classDescriptionForClass:[Document class]];
+	NSLog(@"doc desc: %@", d);                            // nil = sdef not matched to class
+	NSLog(@"key for MaPr: %@", [d keyWithAppleEventCode:'MaPr']);   // should be @"parser"
+
+	NSScriptClassDescription *p =
+		[NSScriptClassDescription classDescriptionForClass:[ContinuousFountainParser class]];
+	NSLog(@"parser desc: %@", p);
+	
 	[self setupDocumentOpenListener];
 
 	// Show launch screen

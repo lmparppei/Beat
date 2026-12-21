@@ -285,6 +285,21 @@
 }
 
 
+#pragma mark - Apple Script support
+
+- (NSScriptObjectSpecifier *)objectSpecifier
+{
+    NSObject* parser = (NSObject*)self.delegate;
+    NSScriptObjectSpecifier *parserSpec = parser.objectSpecifier;
+    NSScriptClassDescription *parserDesc = (NSScriptClassDescription*)parser.classDescription;
+    if (!parserSpec || !parserDesc) return nil;
+    
+    return [[NSPropertySpecifier alloc]
+                initWithContainerClassDescription:parserDesc
+                               containerSpecifier:parserSpec
+                                              key:@"scene"];
+}
+
 @end
 /*
  

@@ -374,6 +374,11 @@
     return currentLine;
 }
 
+- (NSDictionary *)currentLineInfo
+{
+    return self.currentLine.scriptingProperties ?: @{};
+}
+
 /// Null references to possibly deleted lines
 - (void)lineWasRemoved:(Line *)line
 {
@@ -393,6 +398,11 @@
     OutlineScene* scene = [self getCurrentSceneWithPosition:self.selectedRange.location];
     _currentScene = scene;
     return scene;
+}
+
+- (NSDictionary*)currentSceneInfo
+{
+    return self.currentScene.scriptingProperties ?: @{};
 }
 
 - (OutlineScene*)getCurrentSceneWithPosition:(NSInteger)position

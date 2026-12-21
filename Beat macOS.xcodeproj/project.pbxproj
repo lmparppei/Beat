@@ -832,6 +832,7 @@
 		B6FCA6172BD9479800784B24 /* Document+AdditionalActions.m in Sources */ = {isa = PBXBuildFile; fileRef = B6FCA6152BD9479800784B24 /* Document+AdditionalActions.m */; };
 		B6FCA61A2BD949F400784B24 /* Document+ThemesAndAppearance.m in Sources */ = {isa = PBXBuildFile; fileRef = B6FCA6192BD949F400784B24 /* Document+ThemesAndAppearance.m */; };
 		B6FCA61B2BD949F400784B24 /* Document+ThemesAndAppearance.m in Sources */ = {isa = PBXBuildFile; fileRef = B6FCA6192BD949F400784B24 /* Document+ThemesAndAppearance.m */; };
+		B6FCACEB30D9B23A0062A821 /* Beat.sdef in Resources */ = {isa = PBXBuildFile; fileRef = B6FCACEA30D9B23A0062A821 /* Beat.sdef */; };
 		B6FF56D625AA507B004E4752 /* BeatBrowserView.m in Sources */ = {isa = PBXBuildFile; fileRef = B6FF56D425AA507B004E4752 /* BeatBrowserView.m */; };
 		B6FF56D825AA507B004E4752 /* BeatBrowserView.xib in Resources */ = {isa = PBXBuildFile; fileRef = B6FF56D525AA507B004E4752 /* BeatBrowserView.xib */; };
 		B6FF82D027EB1D1900D32A2F /* JavaScriptCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B6FF82CF27EB1D1900D32A2F /* JavaScriptCore.framework */; };
@@ -1452,6 +1453,7 @@
 		B6FCA6152BD9479800784B24 /* Document+AdditionalActions.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "Document+AdditionalActions.m"; sourceTree = "<group>"; };
 		B6FCA6182BD949F400784B24 /* Document+ThemesAndAppearance.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Document+ThemesAndAppearance.h"; sourceTree = "<group>"; };
 		B6FCA6192BD949F400784B24 /* Document+ThemesAndAppearance.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "Document+ThemesAndAppearance.m"; sourceTree = "<group>"; };
+		B6FCACEA30D9B23A0062A821 /* Beat.sdef */ = {isa = PBXFileReference; lastKnownFileType = text; path = Beat.sdef; sourceTree = "<group>"; };
 		B6FD5D962563B5500037ACBA /* libxml2.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libxml2.tbd; path = usr/lib/libxml2.tbd; sourceTree = SDKROOT; };
 		B6FF56D325AA507B004E4752 /* BeatBrowserView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BeatBrowserView.h; sourceTree = "<group>"; };
 		B6FF56D425AA507B004E4752 /* BeatBrowserView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = BeatBrowserView.m; sourceTree = "<group>"; };
@@ -2219,6 +2221,7 @@
 				B68B60EF260BA93500463AD8 /* Beat Appstore.entitlements */,
 				B68B60EA260BA90300463AD8 /* Beat APPSTORE Info.plist */,
 				B60FF4EF2EE84F2300613A88 /* Beat APPSTORE InfoPlist.strings */,
+				B6FCACEA30D9B23A0062A821 /* Beat.sdef */,
 			);
 			path = Appstore;
 			sourceTree = "<group>";
@@ -2998,6 +3001,7 @@
 				B6BC40452C0E4F270055DBCE /* BeatTagEditor.storyboard in Resources */,
 				B6E3894C270DDE120067DD0C /* analysis.png in Resources */,
 				B62F5548283C0E0B00A986CA /* Images.xcassets in Resources */,
+				B6FCACEB30D9B23A0062A821 /* Beat.sdef in Resources */,
 				B6D37F842A2A254B0069C515 /* Launch Screen.storyboard in Resources */,
 				B6FA28D02C046D390047E498 /* BeatStatisticsUI.html in Resources */,
 				B6EE9B2B2C57DECF00834243 /* Sortable.min.js in Resources */,
