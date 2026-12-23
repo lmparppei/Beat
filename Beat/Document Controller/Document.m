@@ -117,6 +117,9 @@
 @property (atomic) NSData* dataCache;
 @property (nonatomic) NSString* bufferedText;
 
+/// True while we wait for an outside change to the file to settle before reloading
+@property (nonatomic) bool externalReloadPending;
+
 /// If set `true`, editor formatting won't be applied
 @property (nonatomic) bool disableFormatting;
 
@@ -390,25 +393,77 @@
 
 #pragma mark - Reloading after outside changes
 
+/// How long the file must stay unchanged before we reload it, in seconds.
+static const double BeatExternalReloadSettleTime = 0.3;
+
 /// The system calls this when another app changes our file on disk (NSDocument is an NSFilePresenter).
-/// With no unsaved edits, reload so the editor shows what is on disk. With unsaved edits, do nothing:
-/// the user keeps their text, and saving still warns that the file was changed by another app.
+/// We reload only when it is safe: no unsaved edits, and the file has stopped changing.
+/// With unsaved edits nothing happens: the user keeps their text, and saving still warns that the file changed.
 - (void)presentedItemDidChange
 {
 	[super presentedItemDidChange];
-
+	
 	dispatch_async(dispatch_get_main_queue(), ^{
-		NSURL* url = self.fileURL;
-		if (url == nil || self.documentIsLoading || self.isDocumentEdited) return;
-
-		NSDate* modified = [NSFileManager.defaultManager attributesOfItemAtPath:url.path error:nil].fileModificationDate;
-		// Our own saves also end up here, so only reload when the file on disk is newer than what we loaded.
-		if (modified == nil || (self.fileModificationDate != nil && [modified compare:self.fileModificationDate] != NSOrderedDescending)) return;
-
-		[self revertDocumentToSaved:nil];
-		// Beat's revert does not call super, so record the new date ourselves. Otherwise the next save warns.
-		self.fileModificationDate = modified;
+		// One write can send several notifications. Handle them once.
+		if (self.externalReloadPending) return;
+		self.externalReloadPending = true;
+		[self reloadFromDiskWhenSettled:nil];
 	});
+}
+
+/// Waits until the file's size and date stay the same for a moment, so a slow writer's half-written file is never loaded.
+- (void)reloadFromDiskWhenSettled:(NSDictionary*)previous
+{
+	dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(BeatExternalReloadSettleTime * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+		NSURL* url = self.fileURL;
+		NSDictionary* attributes = (url != nil) ? [NSFileManager.defaultManager attributesOfItemAtPath:url.path error:nil] : nil;
+		if (attributes == nil) { self.externalReloadPending = false; return; }
+		
+		bool settled = previous != nil && [attributes.fileModificationDate isEqualToDate:previous.fileModificationDate] && attributes.fileSize == previous.fileSize;
+		if (!settled) { [self reloadFromDiskWhenSettled:attributes]; return; }
+		
+		self.externalReloadPending = false;
+		[self reloadFromDiskIfSafe:attributes.fileModificationDate];
+	});
+}
+
+- (void)reloadFromDiskIfSafe:(NSDate*)modified
+{
+	// Never replace unsaved edits. This runs on the main thread, so no keystroke can land between this check and the reload.
+	if (self.fileURL == nil || self.documentIsLoading || self.isDocumentEdited) return;
+	// Our own saves also end up here, so only reload when the file on disk is newer than what we loaded.
+	if (modified == nil || (self.fileModificationDate != nil && [modified compare:self.fileModificationDate] != NSOrderedDescending)) return;
+	
+	// Keep what is on screen in Beat's backup folder before replacing it.
+	[self backupTextBeforeReload];
+	
+	// Read inside a coordinated read, so a writer that uses file coordination can never be halfway through.
+	__block NSDate* loadedDate = modified;
+	NSFileCoordinator* coordinator = [NSFileCoordinator.alloc initWithFilePresenter:self];
+	[coordinator coordinateReadingItemAtURL:self.fileURL options:0 error:nil byAccessor:^(NSURL * _Nonnull newURL) {
+		NSDate* date = [NSFileManager.defaultManager attributesOfItemAtPath:newURL.path error:nil].fileModificationDate;
+		if (date != nil) loadedDate = date;
+		[self readDocumentWithURL:newURL typeName:@"com.kapitanFI.fountain"];
+	}];
+	
+	// Beat's revert does not call super, so record the date ourselves. Otherwise the next save warns.
+	self.fileModificationDate = loadedDate;
+}
+
+/// Writes the text currently on screen to Beat's backup folder. The file on disk already holds the new version,
+/// so the usual backup (which copies the file) would not keep the old one.
+/// - note: Uses the plain text, not `createDocumentFile`, which stores document settings and so marks the document as edited.
+- (void)backupTextBeforeReload
+{
+	NSString* name = self.fileNameString;
+	NSString* text = self.text;
+	if (name == nil || text == nil) return;
+	
+	NSURL* temp = [NSURL fileURLWithPath:[NSTemporaryDirectory() stringByAppendingPathComponent:NSUUID.UUID.UUIDString]];
+	if ([text writeToURL:temp atomically:true encoding:NSUTF8StringEncoding error:nil]) {
+		if (![BeatBackup backupWithDocumentURL:temp name:name autosave:false]) NSLog(@"Backup before reload failed");
+	}
+	[NSFileManager.defaultManager removeItemAtURL:temp error:nil];
 }
 
 
