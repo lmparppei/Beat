@@ -388,6 +388,30 @@
 }
 
 
+#pragma mark - Reloading after outside changes
+
+/// The system calls this when another app changes our file on disk (NSDocument is an NSFilePresenter).
+/// With no unsaved edits, reload so the editor shows what is on disk. With unsaved edits, do nothing:
+/// the user keeps their text, and saving still warns that the file was changed by another app.
+- (void)presentedItemDidChange
+{
+	[super presentedItemDidChange];
+
+	dispatch_async(dispatch_get_main_queue(), ^{
+		NSURL* url = self.fileURL;
+		if (url == nil || self.documentIsLoading || self.isDocumentEdited) return;
+
+		NSDate* modified = [NSFileManager.defaultManager attributesOfItemAtPath:url.path error:nil].fileModificationDate;
+		// Our own saves also end up here, so only reload when the file on disk is newer than what we loaded.
+		if (modified == nil || (self.fileModificationDate != nil && [modified compare:self.fileModificationDate] != NSOrderedDescending)) return;
+
+		[self revertDocumentToSaved:nil];
+		// Beat's revert does not call super, so record the new date ourselves. Otherwise the next save warns.
+		self.fileModificationDate = modified;
+	});
+}
+
+
 #pragma mark - Document was saved
 
 - (void)documentWasSaved
