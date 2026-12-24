@@ -117,6 +117,14 @@
 @property (atomic) NSData* dataCache;
 @property (nonatomic) NSString* bufferedText;
 
+/// True while we wait for an outside change to the file to settle before reloading
+@property (nonatomic) bool externalReloadPending;
+/// Cursor and scroll position to put back once a reload after an outside change has finished
+@property (nonatomic) NSValue* selectionToRestore;
+@property (nonatomic) NSValue* scrollToRestore;
+/// A copy: the editor's text is a live mutable string, and a plain reference would change along with the reload.
+@property (nonatomic, copy) NSString* textBeforeReload;
+
 /// If set `true`, editor formatting won't be applied
 @property (nonatomic) bool disableFormatting;
 
@@ -350,6 +358,9 @@
 
 - (BOOL)writeSafelyToURL:(NSURL *)url ofType:(NSString *)typeName forSaveOperation:(NSSaveOperationType)saveOperation error:(NSError *__autoreleasing  _Nullable *)outError
 {
+	// If another app changed the file since we loaded or saved it, keep its version before we write over it.
+	if (saveOperation == NSSaveOperation) [self backupFileIfChangedElsewhere:url];
+	
 	bool result = [super writeSafelyToURL:url ofType:typeName forSaveOperation:saveOperation error:outError];
 	
 	if (result && (saveOperation == NSSaveOperation || saveOperation == NSSaveAsOperation)) {
@@ -361,6 +372,21 @@
 	}
 	
 	return result;
+}
+
+
+/// Backs up the file on disk when it is newer than the version we loaded or saved, which means another app wrote it.
+/// It gets its own backup name: the backup Beat makes right after saving uses the same minute, and would replace it.
+- (void)backupFileIfChangedElsewhere:(NSURL*)url
+{
+	NSDate* onDisk = [NSFileManager.defaultManager attributesOfItemAtPath:url.path error:nil].fileModificationDate;
+	if (onDisk == nil || self.fileModificationDate == nil || [onDisk isEqualToDate:self.fileModificationDate]) return;
+	
+	NSString* name = self.fileNameString;
+	if (name == nil) return;
+	if (![BeatBackup backupWithDocumentURL:url name:[name stringByAppendingString:@" (changed elsewhere)"] autosave:false]) {
+		NSLog(@"Backup of the version changed elsewhere failed");
+	}
 }
 
 
@@ -385,6 +411,130 @@
 {
 	[self readDocumentWithURL:url typeName:typeName];
 	return YES;
+}
+
+
+#pragma mark - Reloading after outside changes
+
+/// How long the file must stay unchanged before we reload it, in seconds.
+static const double BeatExternalReloadSettleTime = 0.3;
+
+/// The system calls this when another app changes our file on disk (NSDocument is an NSFilePresenter).
+/// We reload only when it is safe: no unsaved edits, and the file has stopped changing.
+/// With unsaved edits nothing happens: the user keeps their text, and saving still warns that the file changed.
+- (void)presentedItemDidChange
+{
+	[super presentedItemDidChange];
+	
+	dispatch_async(dispatch_get_main_queue(), ^{
+		// One write can send several notifications. Handle them once.
+		if (self.externalReloadPending) return;
+		self.externalReloadPending = true;
+		[self reloadFromDiskWhenSettled:nil];
+	});
+}
+
+/// Waits until the file's size and date stay the same for a moment, so a slow writer's half-written file is never loaded.
+- (void)reloadFromDiskWhenSettled:(NSDictionary*)previous
+{
+	dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(BeatExternalReloadSettleTime * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+		NSURL* url = self.fileURL;
+		NSDictionary* attributes = (url != nil) ? [NSFileManager.defaultManager attributesOfItemAtPath:url.path error:nil] : nil;
+		if (attributes == nil) { self.externalReloadPending = false; return; }
+		
+		bool settled = previous != nil && [attributes.fileModificationDate isEqualToDate:previous.fileModificationDate] && attributes.fileSize == previous.fileSize;
+		if (!settled) { [self reloadFromDiskWhenSettled:attributes]; return; }
+		
+		self.externalReloadPending = false;
+		[self reloadFromDiskIfSafe:attributes.fileModificationDate];
+	});
+}
+
+- (void)reloadFromDiskIfSafe:(NSDate*)modified
+{
+	// Never replace unsaved edits. This runs on the main thread, so no keystroke can land between this check and the reload.
+	if (self.fileURL == nil || self.documentIsLoading || self.isDocumentEdited) return;
+	// Our own saves also end up here, so only reload when the file on disk is newer than what we loaded.
+	if (modified == nil || (self.fileModificationDate != nil && [modified compare:self.fileModificationDate] != NSOrderedDescending)) return;
+	
+	// Keep what is on screen in Beat's backup folder before replacing it.
+	[self backupTextBeforeReload];
+	
+	// Loading puts the cursor where it was at the last save. Remember where the user is now, to put it back after.
+	self.selectionToRestore = [NSValue valueWithRange:self.textView.selectedRange];
+	self.textBeforeReload = self.text;
+	self.scrollToRestore = [NSValue valueWithPoint:self.textView.enclosingScrollView.contentView.bounds.origin];
+	
+	// Read inside a coordinated read, so a writer that uses file coordination can never be halfway through.
+	__block NSDate* loadedDate = modified;
+	NSFileCoordinator* coordinator = [NSFileCoordinator.alloc initWithFilePresenter:self];
+	[coordinator coordinateReadingItemAtURL:self.fileURL options:0 error:nil byAccessor:^(NSURL * _Nonnull newURL) {
+		NSDate* date = [NSFileManager.defaultManager attributesOfItemAtPath:newURL.path error:nil].fileModificationDate;
+		if (date != nil) loadedDate = date;
+		[self readDocumentWithURL:newURL typeName:@"com.kapitanFI.fountain"];
+	}];
+	
+	// Beat's revert does not call super, so record the date ourselves. Otherwise the next save warns.
+	self.fileModificationDate = loadedDate;
+}
+
+- (void)restoreSelectionAfterReload
+{
+	if (self.selectionToRestore == nil) return;
+	NSRange range = self.selectionToRestore.rangeValue;
+	NSPoint origin = self.scrollToRestore.pointValue;
+	NSString* before = self.textBeforeReload;
+	self.selectionToRestore = nil;
+	self.scrollToRestore = nil;
+	self.textBeforeReload = nil;
+	
+	// Text added or removed above the cursor moves it: follow the change, so it stays on the same words.
+	if (before != nil) range = [Document range:range shiftedFrom:before to:self.text];
+	
+	// The new text may be shorter: keep the range inside it.
+	NSUInteger length = self.text.length;
+	if (range.location > length) range = NSMakeRange(length, 0);
+	else if (NSMaxRange(range) > length) range.length = length - range.location;
+	
+	self.textView.selectedRange = range;
+	NSClipView* clipView = self.textView.enclosingScrollView.contentView;
+	[clipView scrollToPoint:origin];
+	[self.textView.enclosingScrollView reflectScrolledClipView:clipView];
+}
+
+/// Moves a range to follow one changed region between two texts. Text before the change keeps its place, text after it
+/// moves by the difference in length, and a position inside the change goes to the end of the new text there.
++ (NSRange)range:(NSRange)range shiftedFrom:(NSString*)before to:(NSString*)after
+{
+	NSUInteger oldLength = before.length, newLength = after.length, common = MIN(oldLength, newLength);
+	NSUInteger prefix = 0, suffix = 0;
+	while (prefix < common && [before characterAtIndex:prefix] == [after characterAtIndex:prefix]) prefix++;
+	while (suffix < common - prefix && [before characterAtIndex:oldLength - 1 - suffix] == [after characterAtIndex:newLength - 1 - suffix]) suffix++;
+	
+	NSUInteger oldChangeEnd = oldLength - suffix, newChangeEnd = newLength - suffix;
+	NSUInteger (^move)(NSUInteger) = ^NSUInteger(NSUInteger i) {
+		if (i <= prefix) return i;
+		if (i >= oldChangeEnd) return i - oldChangeEnd + newChangeEnd;
+		return newChangeEnd;
+	};
+	NSUInteger start = move(range.location), end = move(NSMaxRange(range));
+	return NSMakeRange(start, (end > start) ? end - start : 0);
+}
+
+/// Writes the text currently on screen to Beat's backup folder. The file on disk already holds the new version,
+/// so the usual backup (which copies the file) would not keep the old one.
+/// - note: Uses the plain text, not `createDocumentFile`, which stores document settings and so marks the document as edited.
+- (void)backupTextBeforeReload
+{
+	NSString* name = self.fileNameString;
+	NSString* text = self.text;
+	if (name == nil || text == nil) return;
+	
+	NSURL* temp = [NSURL fileURLWithPath:[NSTemporaryDirectory() stringByAppendingPathComponent:NSUUID.UUID.UUIDString]];
+	if ([text writeToURL:temp atomically:true encoding:NSUTF8StringEncoding error:nil]) {
+		if (![BeatBackup backupWithDocumentURL:temp name:name autosave:false]) NSLog(@"Backup before reload failed");
+	}
+	[NSFileManager.defaultManager removeItemAtURL:temp error:nil];
 }
 
 
@@ -542,6 +692,9 @@
 	}
 	
 	[self.textView.window makeFirstResponder:self.textView];
+	
+	// After reloading an outside change, put the cursor and scroll position back where the user had them.
+	[self restoreSelectionAfterReload];
 }
 
 -(void)awakeFromNib
