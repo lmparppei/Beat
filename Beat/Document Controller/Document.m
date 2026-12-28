@@ -123,10 +123,6 @@
 /// Autocompletion class which delivers us character names and scene headings
 @property (nonatomic, weak) IBOutlet BeatAutocomplete *autocompletion;
 
-/// Flag for noting that the file changed from outside
-@property (nonatomic) BOOL externalChangePending;
-@property (nonatomic) NSDictionary<NSString*,NSValue*>* editorValuesToRestore;
-
 @property (weak) IBOutlet NSTouchBar *touchBar;
 
 @end
@@ -350,84 +346,6 @@
 }
 
 
-#pragma mark - Contents changed
-
-- (void)presentedItemDidChange
-{
-	[super presentedItemDidChange];
-	
-	dispatch_async(dispatch_get_main_queue(), ^{
-		// One write can send several notifications. Handle them once.
-		if (self.externalChangePending) return;
-		self.externalChangePending = true;
-		[self reloadFromDiskWhenSettled:nil];
-	});
-}
-
-/// Waits until the file's size and date stay the same for a moment, so a slow writer's half-written file is never loaded.
-- (void)reloadFromDiskWhenSettled:(NSDictionary*)previous
-{
-	dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.3 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-		NSURL* url = self.fileURL;
-		NSDictionary* attributes = (url != nil) ? [NSFileManager.defaultManager attributesOfItemAtPath:url.path error:nil] : nil;
-		
-		if (attributes == nil) {
-			self.externalChangePending = false;
-			return;
-		}
-		
-		bool settled = previous != nil && [attributes.fileModificationDate isEqualToDate:previous.fileModificationDate] && attributes.fileSize == previous.fileSize;
-		if (!settled) { [self reloadFromDiskWhenSettled:attributes]; return; }
-		
-		self.externalChangePending = false;
-				
-		[self reloadFromDiskIfSafe:attributes.fileModificationDate];
-	});
-}
-
-- (void)reloadFromDiskIfSafe:(NSDate*)modified
-{
-	// Never replace unsaved edits. If ANYTHING has changed since the file was saved, we'll cancel.
-	if (self.fileURL == nil || self.documentIsLoading || self.isDocumentEdited || self.hasUnautosavedChanges) return;
-	
-	// Our own saves also end up here, so only reload when the file on disk is newer than what we loaded.
-	if (modified == nil || (self.fileModificationDate != nil && [modified compare:self.fileModificationDate] != NSOrderedDescending)) return;
-	
-	// Keep what is on screen in Beat's backup folder before replacing it.
-	[self makeBackupIfPossibleAt:self.fileURL];
-	
-	// Loading puts the cursor where it was at the last save. Remember where the user is now, to put it back after.
-	self.editorValuesToRestore = @{
-		@"selection": [NSValue valueWithRange:self.selectedRange],
-		@"scrollPosition": [NSValue valueWithPoint:self.textScrollView.contentView.bounds.origin]
-	};
-	 
-	// Read inside a coordinated read, so a writer that uses file coordination can never be halfway through.
-	__block NSDate* loadedDate = modified;
-	NSFileCoordinator* coordinator = [NSFileCoordinator.alloc initWithFilePresenter:self];
-	[coordinator coordinateReadingItemAtURL:self.fileURL options:0 error:nil byAccessor:^(NSURL * _Nonnull newURL) {
-		NSDate* date = [NSFileManager.defaultManager attributesOfItemAtPath:newURL.path error:nil].fileModificationDate;
-		if (date != nil) loadedDate = date;
-		[self readDocumentWithURL:newURL typeName:@"com.kapitanFI.fountain"];
-	}];
-	
-	// Beat's revert does not call super, so record the date ourselves. Otherwise the next save warns.
-	self.fileModificationDate = loadedDate;
-}
-
-- (void)restoreEditorValuesAfterExternalChange
-{
-	if (self.editorValuesToRestore == nil) return;
-	
-	NSValue* selValue = self.editorValuesToRestore[@"selection"];
-	NSValue* scrollValue = self.editorValuesToRestore[@"scrollPosition"];
-	
-	if (selValue != nil) self.selectedRange = CLAMP_RANGE(selValue.rangeValue, self.text.length);
-	if (scrollValue != nil) [self.textScrollView.contentView scrollToPoint:scrollValue.pointValue];
-	
-	self.editorValuesToRestore = nil;
-}
-
 
 #pragma mark - Writing data
 
@@ -466,7 +384,7 @@
 -(void)revertDocumentToSaved:(id)sender
 {
 	if (self.fileURL == nil) return;
-	[self readDocumentWithURL:self.fileURL typeName:@"com.kapitanFI.fountain"];
+	[self readDocumentWithURL:self.fileURL typeName:@"fi.KAPITAN.fountain"];
 }
 
 -(BOOL)revertToContentsOfURL:(NSURL *)url ofType:(NSString *)typeName error:(NSError *__autoreleasing  _Nullable *)outError

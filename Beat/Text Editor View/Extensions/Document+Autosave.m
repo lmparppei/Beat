@@ -94,6 +94,7 @@
 
 - (void)setupAutosave
 {
+	[self.autosaveTimer invalidate];
 	self.autosaveTimer = [NSTimer scheduledTimerWithTimeInterval:AUTOSAVE_INPLACE_INTERVAL target:self selector:@selector(autosaveInPlace) userInfo:nil repeats:YES];
 }
 

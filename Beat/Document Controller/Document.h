@@ -72,6 +72,8 @@ THE SOFTWARE.
 
 @property (nonatomic) BeatYClient* _Nullable yClient;
 
+/// Opens a document and does all the necessary UI-side stuff
+- (void)readDocumentWithURL:(NSURL* _Nonnull)url typeName:(NSString* _Nonnull)typeName;
 
 #pragma mark - Editor flags
 
@@ -243,5 +245,17 @@ THE SOFTWARE.
 @property (nonatomic) NSProgressIndicator* _Nullable progressIndicator;
 
 - (void)loadingComplete;
+
+
+#pragma mark - External change handling
+
+/// Flag for noting that the file changed from outside
+@property (nonatomic) BOOL externalChangePending;
+@property (nonatomic) NSDictionary<NSString*,NSValue*>* _Nullable editorValuesToRestore;
+
+
+#pragma mark - Backup
+
+- (BOOL)makeBackupIfPossibleAt:(NSURL* _Nullable)url;
 
 @end
