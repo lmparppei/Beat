@@ -91,6 +91,9 @@
 	if (action == @selector(toggleTimeline:)) {
 		menuItem.state = (self.timeline.visible) ? NSOnState : NSOffState;
 	}
+	else if (action == @selector(revertDocumentToSaved:)) {
+		menuItem.enabled = !self.collaborating;
+	}
 	else if (action == @selector(preview:)) {
 		menuItem.state = self.currentTab == self.nativePreviewTab ? NSOnState : NSOffState;
 	}
