@@ -393,9 +393,6 @@
 	// Our own saves also end up here, so only reload when the file on disk is newer than what we loaded.
 	if (modified == nil || (self.fileModificationDate != nil && [modified compare:self.fileModificationDate] != NSOrderedDescending)) return;
 	
-	// Keep what is on screen in Beat's backup folder before replacing it.
-	[self makeBackupIfPossibleAt:self.fileURL];
-	
 	// Loading puts the cursor where it was at the last save. Remember where the user is now, to put it back after.
 	self.editorValuesToRestore = @{
 		@"selection": [NSValue valueWithRange:self.selectedRange],
