@@ -29,7 +29,7 @@ public struct BeatSnippet {
         return [
             "title": title,
             "text": text,
-            "color": color != nil ? color! : ""
+            "color": color ?? ""
         ]
     }
 }

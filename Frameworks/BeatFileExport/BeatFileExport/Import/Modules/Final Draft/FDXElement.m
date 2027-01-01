@@ -42,8 +42,8 @@
 -(instancetype)initWithText:(NSString*)text type:(NSString*)type
 {
 	self = [super init];
-	_text = [[NSMutableAttributedString alloc] initWithString:(text) ? text : @""];
-	_type = (type != nil) ? type : @"";
+	_text = [[NSMutableAttributedString alloc] initWithString:text ?: @""];
+	_type = type ?: @"";
 	return self;
 }
 

@@ -223,7 +223,7 @@ static NSString *centeredEnd = @" <";
     
     NSAttributedString* oldAttrStr = [_delegate.textStorage attributedSubstringFromRange:range];
     
-    NSAttributedString* stringToMove = (string != nil) ? string : oldAttrStr;
+    NSAttributedString* stringToMove = string ?: oldAttrStr;
     
     // First remove everything
     [self replaceRange:range withString:@""];

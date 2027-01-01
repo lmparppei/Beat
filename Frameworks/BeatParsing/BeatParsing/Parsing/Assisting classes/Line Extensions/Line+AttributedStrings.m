@@ -120,7 +120,7 @@
             
             NSRange range = r.rangeValue;
             if (NSMaxRange(range) <= string.length) {
-                [string addAttribute:@"Macro" value:(resolvedMacro != nil) ? resolvedMacro : @"" range:range];
+                [string addAttribute:@"Macro" value:resolvedMacro ?: @"" range:range];
             }
         }
     }

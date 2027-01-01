@@ -159,7 +159,7 @@
             NSFontAttributeName: font
         }];
         
-        BXColor *sceneColor = (itemColor != nil) ? itemColor : [OutlineItemProvider elementColor:OutlineElementTypeDefault dark:_dark];
+        BXColor *sceneColor = itemColor ?: [OutlineItemProvider elementColor:OutlineElementTypeDefault dark:_dark];
         
         NSAttributedString *body = [NSAttributedString.alloc initWithString:string attributes:@{
             NSForegroundColorAttributeName: (!line.omitted) ? sceneColor : [OutlineItemProvider elementColor:OutlineElementTypeOmitted dark:_dark],
@@ -172,7 +172,7 @@
         CGFloat fontSize = [OutlineItemProvider fontSizeForType:line.type];
         BXFont *font = [BXFont systemFontOfSize:fontSize weight:BXFontWeightBold];
         
-        BXColor *color = (itemColor != nil) ? itemColor : [OutlineItemProvider elementColor:OutlineElementTypeSection dark:_dark];
+        BXColor *color = itemColor ?: [OutlineItemProvider elementColor:OutlineElementTypeSection dark:_dark];
         resultString = [[NSMutableAttributedString alloc] initWithString:(string) ? string : @"" attributes:@{
             NSForegroundColorAttributeName: color,
             NSFontAttributeName: font

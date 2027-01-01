@@ -44,7 +44,7 @@
 
     self.versions[self.currentVersion] = @{
         @"text": self.string,
-        @"revisions": (self.revisedRanges != nil) ? self.revisedRanges : @{}
+        @"revisions": self.revisedRanges ?: @{}
     };
 }
 
@@ -55,7 +55,7 @@
     [self storeVersion];
     [self.versions addObject:@{
         @"text": self.string,
-        @"revisions": (self.revisedRanges != nil) ? self.revisedRanges : @{}
+        @"revisions": self.revisedRanges ?: @{}
     }];
     self.currentVersion = self.versions.count - 1;
 }

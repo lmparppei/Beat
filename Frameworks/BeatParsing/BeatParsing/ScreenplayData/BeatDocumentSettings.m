@@ -171,7 +171,7 @@ NSString * const DocSettingPrintHeadingColor = @"printHeadingColor";
 {
     NSString *value = (NSString*)[self get:key];
 	if (![value isKindOfClass:NSString.class]) value = @"";
-    return (value != nil) ? value : @"";
+    return value ?: @"";
 }
 
 - (id)get:(NSString*)key

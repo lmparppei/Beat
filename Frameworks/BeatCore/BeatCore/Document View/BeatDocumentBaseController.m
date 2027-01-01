@@ -200,12 +200,12 @@
 - (BeatStylesheet *)editorStyles
 {    
     BeatStylesheet* styles = [BeatStyles.shared stylesWithName:[self.documentSettings getString:DocSettingStylesheet] delegate:(id<BeatEditorDelegate>)self forEditor:true];
-    return (styles != nil) ? styles : BeatStyles.shared.defaultEditorStyles;
+    return styles ?: BeatStyles.shared.defaultEditorStyles;
 }
 - (BeatStylesheet *)styles
 {
     BeatStylesheet* styles = [BeatStyles.shared stylesWithName:[self.documentSettings getString:DocSettingStylesheet] delegate:(id<BeatEditorDelegate>)self forEditor:false];
-    return (styles != nil) ? styles : BeatStyles.shared.defaultStyles;
+    return styles ?: BeatStyles.shared.defaultStyles;
 }
 
 - (void)resetStyles
@@ -669,7 +669,7 @@
             self.attrTextCache = attrStr;
         }
         
-        return (attrStr != nil) ? attrStr : NSAttributedString.new;
+        return attrStr ?: NSAttributedString.new;
     }
 }
 

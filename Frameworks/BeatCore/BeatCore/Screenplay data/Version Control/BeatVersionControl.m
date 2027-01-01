@@ -81,7 +81,7 @@ static NSString* settingSeparator = @"<__SETTINGS__>";
 - (NSArray<NSDictionary*>*)commits
 {
     NSArray* commits = self.versionControlDictionary[@"commits"];
-    return (commits != nil) ? commits : @[];
+    return commits ?: @[];
 }
 
 

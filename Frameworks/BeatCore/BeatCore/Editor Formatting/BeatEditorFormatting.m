@@ -705,7 +705,7 @@ NSString* const BeatRepresentedLineKey = @"representedLine";
         font = [BXFont fontWithName:font.fontName size:fontSize];
     }
         
-    return (font != nil) ? font : self.regular;
+    return font ?: self.regular;
 }
 
 /// Sets the font for given line (if needed)

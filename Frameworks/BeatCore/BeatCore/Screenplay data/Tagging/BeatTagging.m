@@ -277,7 +277,7 @@
 + (NSString*)keyFor:(BeatTagType)tag
 {
     NSString* key = BeatTagging.tagKeys[@(tag)];
-    return (key != nil) ? key : @"generic";
+    return key ?: @"generic";
 }
 
 + (BXColor*)colorFor:(BeatTagType)tag
