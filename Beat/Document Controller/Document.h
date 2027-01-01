@@ -102,7 +102,7 @@ THE SOFTWARE.
 /// Check for dark mode
 - (bool)isDark;
 
-@property (weak) NSTimer *autosaveTimer;
+@property (weak) NSTimer* _Nullable autosaveTimer;
 
 
 #pragma mark - Applying settings

@@ -21,6 +21,7 @@
 		B63D40F52EE071B4003771CF /* BeatPlugin+Logging.h in Headers */ = {isa = PBXBuildFile; fileRef = B63D40F22EE071B4003771CF /* BeatPlugin+Logging.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		B63D40F82EE0728D003771CF /* BeatPlugin+UserDefaults.m in Sources */ = {isa = PBXBuildFile; fileRef = B63D40F72EE0728D003771CF /* BeatPlugin+UserDefaults.m */; };
 		B63D40F92EE0728D003771CF /* BeatPlugin+UserDefaults.h in Headers */ = {isa = PBXBuildFile; fileRef = B63D40F62EE0728D003771CF /* BeatPlugin+UserDefaults.h */; };
+		B63FF1F630E66BC60049291F /* JSValue+IsUnset.swift in Sources */ = {isa = PBXBuildFile; fileRef = B63FF1F530E66BC60049291F /* JSValue+IsUnset.swift */; };
 		B657116B2CF51D4D00051427 /* BeatPlugin+Parser.m in Sources */ = {isa = PBXBuildFile; fileRef = B657116A2CF51D4D00051427 /* BeatPlugin+Parser.m */; };
 		B657116C2CF51D4D00051427 /* BeatPlugin+Parser.h in Headers */ = {isa = PBXBuildFile; fileRef = B65711692CF51D4D00051427 /* BeatPlugin+Parser.h */; };
 		B658DC782CDB79CB00DDDBDE /* BeatNativePlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = B658DC772CDB79C800DDDBDE /* BeatNativePlugin.swift */; };
@@ -127,6 +128,7 @@
 		B63D40F32EE071B4003771CF /* BeatPlugin+Logging.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "BeatPlugin+Logging.m"; sourceTree = "<group>"; };
 		B63D40F62EE0728D003771CF /* BeatPlugin+UserDefaults.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "BeatPlugin+UserDefaults.h"; sourceTree = "<group>"; };
 		B63D40F72EE0728D003771CF /* BeatPlugin+UserDefaults.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "BeatPlugin+UserDefaults.m"; sourceTree = "<group>"; };
+		B63FF1F530E66BC60049291F /* JSValue+IsUnset.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "JSValue+IsUnset.swift"; sourceTree = "<group>"; };
 		B65711692CF51D4D00051427 /* BeatPlugin+Parser.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "BeatPlugin+Parser.h"; sourceTree = "<group>"; };
 		B657116A2CF51D4D00051427 /* BeatPlugin+Parser.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "BeatPlugin+Parser.m"; sourceTree = "<group>"; };
 		B658DC772CDB79C800DDDBDE /* BeatNativePlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BeatNativePlugin.swift; sourceTree = "<group>"; };
@@ -302,6 +304,7 @@
 				B6B1A7752F3E5B3E00D60C80 /* BeatPlugin+Document.h */,
 				B6B1A7762F3E5B3E00D60C80 /* BeatPlugin+Document.m */,
 				B66B40992FABACEA0026A4D0 /* BeatPlugin+Clipboard.swift */,
+				B63FF1F530E66BC60049291F /* JSValue+IsUnset.swift */,
 			);
 			path = "Plugin Extensions and Categories";
 			sourceTree = "<group>";
@@ -658,6 +661,7 @@
 				B680B77E2A6EBBFD00FCD805 /* BeatPluginHTMLWindow.m in Sources */,
 				B696BC1B2A71451D0078BA79 /* BeatPluginContainer.swift in Sources */,
 				B6F6E49B2CF78236008AB346 /* BeatPlugin+FileIO.m in Sources */,
+				B63FF1F630E66BC60049291F /* JSValue+IsUnset.swift in Sources */,
 				B63D40F02EE070C3003771CF /* BeatPlugin+Timer.m in Sources */,
 				B680B77F2A6EBBFD00FCD805 /* BeatPluginUICheckbox.m in Sources */,
 				B680B7842A6EBBFD00FCD805 /* BeatPluginWebView.swift in Sources */,
