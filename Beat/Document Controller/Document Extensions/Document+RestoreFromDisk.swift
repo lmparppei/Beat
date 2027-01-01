@@ -18,6 +18,8 @@ extension Document {
 			// One write can send several notifications. Handle them once.
 			if self.externalChangePending { return }
 			self.externalChangePending = true
+			self.autosaveTimer?.invalidate()
+			
 			self.reloadFromDiskWhenSettled(previous: nil)
 		}
 	}
