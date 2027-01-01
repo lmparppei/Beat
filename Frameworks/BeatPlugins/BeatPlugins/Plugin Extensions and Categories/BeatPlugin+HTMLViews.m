@@ -9,6 +9,9 @@
 #import <BeatPlugins/BeatPlugins-Swift.h>
 #import <BeatPlugins/BeatPlugin+Windows.h>
 
+#define DEFAULT_WIDTH 500.0;
+#define DEFAULT_HEIGHT 300.0;
+
 @implementation BeatPlugin (HTMLViews)
 
 #pragma mark - HTML Window
@@ -19,22 +22,37 @@
  @param htmlContent The actual content in the window. It's wrapped in a HTML template, so no headers are needed. If you want to provide additional headers, this value can either be an array ([content, headers]) or an object ({ html: "...", headers: "<script></script>" })
  See `htmlObjectFromValue:`.
  */
-- (BeatPluginHTMLWindow*)htmlWindow:(JSValue*)htmlContent width:(CGFloat)width height:(CGFloat)height callback:(JSValue*)callback
+- (BeatPluginHTMLWindow*)htmlWindow:(JSValue*)htmlContent width:(CGFloat)width height:(CGFloat)height callback:(JSValue*)callback options:(JSValue*)jsOptions
 {
     // This is a floating window, so the plugin has to be resident
     self.resident = YES;
     
-    NSDictionary* html = [self htmlObjectFromValue:htmlContent];
+    // Combine possible legacy options from the HTML content parameter to the future way of providing options as the last argument
+    NSMutableDictionary* windowOptions = [self htmlObjectFromValue:htmlContent].mutableCopy;
     
-    NSString* content = html[@"content"];
-    NSString* headers = html[@"headers"];
+    NSDictionary *o = jsOptions.toDictionary;
+    for (NSString* key in o.allKeys)
+        windowOptions[key] = o[key];
     
-    if (width <= 0) width = 500;
-    if (width > 1000) width = 1000;
-    if (height <= 0) height = 300;
-    if (height > 800) height = 800;
+    BeatHTMLWindowOptions* options = BeatHTMLWindowOptions.alloc.init;
+
+    for (NSString* key in windowOptions.allKeys) {
+        [options setValue:windowOptions[key] forKey:key];
+    }
     
-    BeatPluginHTMLWindow *window = [BeatPluginHTMLWindow.alloc initWithHTML:content width:width height:height headers:headers host:self];
+    CGFloat maxWidth = NSScreen.mainScreen.frame.size.width - 10.0;
+    CGFloat maxHeight = NSScreen.mainScreen.frame.size.height - 10.0;
+    
+    if (width <= 0) width = DEFAULT_WIDTH;
+    width = MIN(width, maxWidth);
+    
+    if (height <= 0) height = DEFAULT_HEIGHT;
+    height = MIN(height, maxHeight);
+    
+    options.width = width;
+    options.height = height;
+    
+    BeatPluginHTMLWindow *window = [BeatPluginHTMLWindow.alloc initWithOptions:options host:self];
     [self registerPluginWindow:window];
     
     [window makeKeyAndOrderFront:nil];
@@ -42,7 +60,7 @@
     window.callback = callback;
     
     // If no callback is provided, windows will stay in memory by default
-    if (callback == nil || [callback isNull] || [callback isUndefined]) window.stayInMemory = true;
+    if (callback == nil || callback.isUnset) window.stayInMemory = true;
     
     return window;
 }

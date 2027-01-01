@@ -15,6 +15,21 @@ NS_ASSUME_NONNULL_BEGIN
 @class BeatPluginWebView;
 @class BeatPlugin;
 
+@interface BeatHTMLWindowOptions : NSObject
+@property (nonatomic) NSString* _Nullable content;
+@property (nonatomic) NSString* _Nullable headers;
+@property (nonatomic) NSString* _Nullable title;
+
+@property (nonatomic) CGFloat width;
+@property (nonatomic) CGFloat height;
+
+@property (nonatomic) bool disableFullScreen;
+@property (nonatomic) bool stayInMemory;
+@property (nonatomic) bool visible;
+@property (nonatomic) bool disableMaximize;
+@property (nonatomic) bool disableMinimize;
+@end
+
 @protocol BeatHTMLPanelExports <JSExport>
 @property (nonatomic) NSString* title;
 @property (nonatomic) bool dark;
@@ -76,7 +91,7 @@ JSExportAs(call, - (void)call:(JSValue*)val arguments:(NSArray<JSValue*>*)argume
 @property (nonatomic) bool disableMinimize;
 
 @property (nonatomic) BeatPluginWebView* _Nullable webView;
--(instancetype)initWithHTML:(NSString*)html width:(CGFloat)width height:(CGFloat)height headers:(NSString*)headers host:(BeatPlugin*)host;
+-(instancetype)initWithOptions:(BeatHTMLWindowOptions*)options host:(BeatPlugin*)host;
 - (void)closeWindow;
 - (void)setTitle:(NSString*)title;
 - (void)hideBehindOthers;

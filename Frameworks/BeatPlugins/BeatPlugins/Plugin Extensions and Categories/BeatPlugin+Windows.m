@@ -58,7 +58,7 @@
     
     // Run callback
     JSValue *callback = window.callback;
-    if (!callback.isUndefined && ![callback isNull]) {
+    if (callback != nil && !callback.isUnset) {
         [self runCallback:callback withArguments:nil];
     }
     

@@ -12,15 +12,27 @@
 #import <math.h>   // for isnan()
 
 
+@implementation BeatHTMLWindowOptions
+
+-(id)valueForUndefinedKey:(NSString *)key { return nil; }
+
+- (void)setValue:(id)value forUndefinedKey:(NSString *)key
+{
+    [BeatConsole.shared logError:[NSString stringWithFormat:@"No window setting for %@", key] context:nil pluginName:@"HTML window"];
+}
+
+@end
+
 @interface BeatPluginHTMLWindow ()
 @end
 
 @implementation BeatPluginHTMLWindow
 
-
-
--(instancetype)initWithHTML:(NSString*)html width:(CGFloat)width height:(CGFloat)height headers:(NSString*)headers host:(BeatPlugin*)host
+-(instancetype)initWithOptions:(BeatHTMLWindowOptions*)options host:(BeatPlugin*)host
 {
+    CGFloat width = options.width;
+    CGFloat height = options.height;
+    
     if (isnan(width) || isnan(height)) {
         width = 300.0; height = 300.0;
     }
@@ -38,12 +50,17 @@
 	self.tabbingMode = NSWindowTabbingModeDisallowed;
 	self.hidesOnDeactivate = NO;
 	self.collectionBehavior = NSWindowCollectionBehaviorFullScreenPrimary;
+
+    // Customizable options
+    self.title = options.title ?: host.pluginName;
+    self.disableMaximize = options.disableMaximize;
+    self.disableMinimize = options.disableMinimize;
+    self.disableFullScreen = options.disableFullScreen;
+    
 	// We can't release the panel on close, because JSContext might hang onto it and cause a crash
 	self.releasedWhenClosed = NO;
 	
-	self.title = host.pluginName;
-    
-    NSDictionary* content = @{ @"content":(html) ? html : @"", @"headers":(headers) ? headers : @"" };
+    NSDictionary* content = @{ @"content":options.content ?: @"", @"headers": options.headers ?: @"" };
     _webView = [BeatPluginWebView createWithHtml:content width:width height:height host:(BeatPlugin*)self.host];
 
 	[self.contentView addSubview:_webView];
@@ -55,12 +72,14 @@
 }
 
 /// Returns `true` when window is in full screen mode
-- (bool)isFullScreen {
+- (bool)isFullScreen
+{
     return ((self.styleMask & NSWindowStyleMaskFullScreen) == NSWindowStyleMaskFullScreen);
 }
 
 /// Toggles between full screen mode
-- (void)toggleFullScreen {
+- (void)toggleFullScreen
+{
 	[self toggleFullScreen:nil];
 }
 
@@ -85,7 +104,8 @@
 
 #pragma mark - Running JS in window instance
 
-- (void)runJS:(nonnull NSString *)js callback:(nullable JSValue *)callback {
+- (void)runJS:(nonnull NSString *)js callback:(nullable JSValue *)callback
+{
 	if (callback && !callback.isUndefined) {
 		[_webView evaluateJavaScript:js completionHandler:^(id _Nullable data, NSError * _Nullable error) {
 			// Make sure we are on the main thread
@@ -113,12 +133,14 @@
 #pragma mark - Window interactions
 
 /// Rather than actually closing the window, we're sending a message to host to close the window. I'm not sure why, we could handle running the callback here, but whatever.
-- (void)close {
+- (void)close
+{
 	[self.host closePluginWindow:self];
 }
 
 /// The actual method to forcibly close the window
-- (void)closeWindow {
+- (void)closeWindow
+{
     if (!_stayInMemory) {
         [self.webView removeFromSuperview];
         [self.webView purge];
@@ -128,12 +150,14 @@
 	[super close];
 }
 
-- (void)focus {
+- (void)focus
+{
     [self makeKeyAndOrderFront:self];
 	[self makeFirstResponder:self.webView];
 }
 
-- (void)setDark:(bool)dark {
+- (void)setDark:(bool)dark
+{
 	_dark = dark;
 
 	if (@available(macOS 10.14, *)) {
@@ -142,50 +166,65 @@
 	}
 }
 
-- (void)keyDown:(NSEvent *)event{
+- (void)keyDown:(NSEvent *)event
+{
     return;
 }
 
 
 #pragma mark - Window sizing
 
-- (void)setResizable:(BOOL)resizable {
+- (void)setResizable:(BOOL)resizable
+{
     _resizable = resizable;
-    
-    if (resizable) {
-        self.styleMask |= NSWindowStyleMaskResizable;
-        [[self standardWindowButton:NSWindowMiniaturizeButton] setHidden:NO];
-        [[self standardWindowButton:NSWindowZoomButton] setHidden:NO];
-    } else {
-        self.styleMask &= ~NSWindowStyleMaskResizable;
-        [[self standardWindowButton:NSWindowMiniaturizeButton] setHidden:YES];
-        [[self standardWindowButton:NSWindowZoomButton] setHidden:YES];
-    }
+
+    if (resizable) self.styleMask |= NSWindowStyleMaskResizable;
+    else self.styleMask &= ~NSWindowStyleMaskResizable;
+
+    [self updateZoomButton];
 }
 
-- (void)setDisableFullScreen:(bool)disableFullScreen
+- (void)setDisableFullScreen:(BOOL)disableFullScreen
 {
     _disableFullScreen = disableFullScreen;
-    
-    self.collectionBehavior = (disableFullScreen) ? NSWindowCollectionBehaviorFullScreenAuxiliary : NSWindowCollectionBehaviorFullScreenPrimary;
+
+    NSWindowCollectionBehavior behavior = self.collectionBehavior;
+    behavior &= ~(NSWindowCollectionBehaviorFullScreenPrimary |
+                  NSWindowCollectionBehaviorFullScreenAuxiliary |
+                  NSWindowCollectionBehaviorFullScreenNone);
+    behavior |= disableFullScreen ? NSWindowCollectionBehaviorFullScreenNone
+                                  : NSWindowCollectionBehaviorFullScreenPrimary;
+    self.collectionBehavior = behavior;
 }
 
-- (void)setDisableMinimize:(bool)disableMinimize
+- (void)setDisableMinimize:(BOOL)disableMinimize
 {
-    _disableMinimize = true;
-    
-    [[self standardWindowButton:NSWindowMiniaturizeButton] setHidden:disableMinimize];
+    _disableMinimize = disableMinimize;
+
     if (disableMinimize) self.styleMask &= ~NSWindowStyleMaskMiniaturizable;
-    else self.styleMask |= ~NSWindowStyleMaskMiniaturizable;
+    else self.styleMask |= NSWindowStyleMaskMiniaturizable;
+
+    [self standardWindowButton:NSWindowMiniaturizeButton].hidden = disableMinimize;
 }
 
-- (void)setDisableMaximize:(bool)disableMaximize
+- (void)setDisableMaximize:(BOOL)disableMaximize
 {
-    _disableMaximize = true;
-    
-    [[self standardWindowButton:NSWindowZoomButton] setHidden:disableMaximize];
-    if (disableMaximize) self.styleMask &= ~NSWindowStyleMaskFullScreen;
-    else self.styleMask |= ~NSWindowStyleMaskFullScreen;
+    _disableMaximize = disableMaximize;
+    [self updateZoomButton];
+}
+
+
+// Blocks zooming from the title bar, menu, etc.
+- (void)zoom:(id)sender
+{
+    if (!_disableMaximize) [super zoom:sender];
+}
+
+- (void)updateZoomButton
+{
+    BOOL resizable = (self.styleMask & NSWindowStyleMaskResizable) != 0;
+    [self standardWindowButton:NSWindowZoomButton].hidden =
+        self.disableMaximize || !resizable;
 }
 
 

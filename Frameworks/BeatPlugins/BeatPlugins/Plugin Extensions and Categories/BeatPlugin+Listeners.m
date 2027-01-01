@@ -52,7 +52,7 @@
 }
 - (void)updateSelection:(NSRange)selection
 {
-    if (!self.updateSelectionMethod || [self.updateSelectionMethod isNull]) return;
+    if (self.updateSelectionMethod == nil || self.updateSelectionMethod.isUnset) return;
     if (!self.onSelectionChangeDisabled) [self.updateSelectionMethod callWithArguments:@[@(selection.location), @(selection.length)]];
 }
 
@@ -70,7 +70,7 @@
 }
 - (void)updateOutline:(OutlineChanges*)changes
 {
-    if (!self.updateOutlineMethod || [self.updateOutlineMethod isNull]) return;
+    if (self.updateOutlineMethod == nil || self.updateOutlineMethod.isUnset) return;
     if (!self.onOutlineChangeDisabled) [self.updateOutlineMethod callWithArguments:@[changes]];
 }
 

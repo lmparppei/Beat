@@ -20,7 +20,7 @@
 #if TARGET_OS_OSX
 // macOS HTML views
 JSExportAs(htmlPanel, - (BeatPluginHTMLPanel*)htmlPanel:(JSValue*)html width:(CGFloat)width height:(CGFloat)height callback:(JSValue*)callback cancelButton:(bool)cancelButton);
-JSExportAs(htmlWindow, - (NSPanel*)htmlWindow:(JSValue*)html width:(CGFloat)width height:(CGFloat)height callback:(JSValue*)callback);
+JSExportAs(htmlWindow, - (BeatPluginHTMLWindow*)htmlWindow:(JSValue*)htmlContent width:(CGFloat)width height:(CGFloat)height callback:(JSValue*)callback options:(JSValue*)jsOptions);
 #else
 // iOS HTML views
 JSExportAs(htmlPanel, - (BeatPluginHTMLViewController*)htmlPanel:(JSValue*)html width:(CGFloat)width height:(CGFloat)height callback:(JSValue*)callback cancelButton:(bool)cancelButton);
