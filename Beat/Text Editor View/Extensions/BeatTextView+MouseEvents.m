@@ -26,8 +26,8 @@
 
 - (void)mouseDown:(NSEvent *)event
 {
-	[super mouseDown:event];
 	[self closePopovers];
+	[super mouseDown:event];
 }
 
 - (void)mouseUp:(NSEvent *)event
